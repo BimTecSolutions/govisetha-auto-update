@@ -426,6 +426,19 @@ class GovisethaAutoUpdater:
         )
 
         return ""
+      
+    #change date format to November 11, 2026  format
+    @staticmethod
+    def format_display_date(date_str: Optional[str]) -> str:
+
+    
+        iso = GovisethaAutoUpdater.convert_date_to_iso(date_str)
+    
+        if not iso:
+            return date_str or ""
+    
+        dt = datetime.strptime(iso, "%Y-%m-%d")
+        return f"{dt.strftime('%B')} {dt.day}, {dt.year}"
 
     # ------------------------------------------------------------------------
     # GET LATEST DRAW
@@ -1112,7 +1125,8 @@ class GovisethaAutoUpdater:
                 # sorting, mirroring the other lottery scrapers.
                 "draw_number_int": int(draw_number),
 
-                "date": date_value,
+
+                "date": self.format_display_date(date_value),
 
                 "date_iso": result.get(
                     "date_iso",
