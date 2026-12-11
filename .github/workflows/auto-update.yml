@@ -1,6 +1,11 @@
 name: Auto-Update Govisetha Lottery Results
 
 on:
+
+  # Run every 5 minutes
+  schedule:
+    - cron: "2-57/5 * * * *"
+  #  Mannual run allow
   workflow_dispatch: {}
 
 jobs:
