@@ -1,9 +1,7 @@
 name: Auto-Update Govisetha Lottery Results
 
 on:
-  schedule:
-    - cron: '*/5 * * * *'  
-  workflow_dispatch:
+  workflow_dispatch: {}
 
 jobs:
   update-lottery-data:
